@@ -57,7 +57,7 @@ class TwoFactorVerification(models.Model):
 
         secret_key = base64.b32encode(os.urandom(10)).decode()
         username = self.user.get_full_name() if self.user.get_full_name() else self.user.username
-        query = pyotp.totp.TOTP(secret_key).provisioning_uri(username,
+        query = pyotp.totp.TOTP(secret_key).provisioning_uri(name=username,
                                                              issuer_name=settings.ADMIN_TWO_FACTOR_NAME)
         qr_img = qrcode.make(query)
         buffered = BytesIO()
