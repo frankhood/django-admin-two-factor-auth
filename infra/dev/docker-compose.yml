@@ -1,0 +1,35 @@
+x-project-volumes:
+  volumes: &project_volumes
+    - ../..:/home/${DOCKER_USER_NAME:-dockeruser}/app
+    - ${HOST_HOME:-$HOME}/.gitconfig:/etc/gitconfig
+    - ${HOST_HOME:-$HOME}/.ssh:/home/${DOCKER_USER_NAME:-dockeruser}/.ssh
+
+
+services:
+  app:
+    build:
+      context: ./images/app
+      args:
+        - DOCKER_USER_NAME=${DOCKER_USER_NAME:-dockeruser}
+        - DOCKER_USER_ID=${DOCKER_USER_ID:-1000}
+    init: true
+    working_dir: /home/${DOCKER_USER_NAME:-dockeruser}/app
+    volumes:
+      - ../..:/home/${DOCKER_USER_NAME:-dockeruser}/app
+      - ${HOST_HOME:-$HOME}/.gitconfig:/etc/gitconfig
+      - ${HOST_HOME:-$HOME}/.ssh:/home/${DOCKER_USER_NAME:-dockeruser}/.ssh
+      - uv_data:/home/${DOCKER_USER_NAME:-dockeruser}/.local/share/uv
+      - uv_cache:/home/${DOCKER_USER_NAME:-dockeruser}/.cache/uv
+    command: "./infra/dev/entrypoints/app.sh"
+
+  check-env:
+    image: python:3.11
+    working_dir: /home/${DOCKER_USER_NAME:-dockeruser}/app
+    environment:
+      USER: ${USER}
+    volumes: *project_volumes
+    command: "./infra/dev/entrypoints/check_env.sh"
+
+volumes:
+  uv_data:
+  uv_cache:
