@@ -3,7 +3,7 @@
 History
 -------
 
-1.0.0 (unreleased)
+1.0.0 (2026-12-02)
 __________________
 
 * Breaking: requires Django 4.2 or 5.2 and Python 3.10 to 3.14; Django 1.x, 2.x and 3.x are no longer supported.
